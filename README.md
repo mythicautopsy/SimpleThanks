@@ -13,6 +13,7 @@ Inspired by ThanksForTheBuff and Manners, but deliberately simpler: one options 
 - **Your own message**: use `%n` for the player's name and `%s` for the buff's name. Example: `Thanks for the %s, %n!`
 - **Cooldown per player** (default 60 seconds), so a player who keeps rebuffing you doesn't get spammed
 - **Ignore short buffs** (default: anything under 60 seconds), so heals and quick procs don't trigger a thank-you
+- **Ignores totem buffs and auras** (Devotion Aura, Trueshot Aura, Leader of the Pack and the like), so you only thank real buffs. You can turn this off.
 - **Ignore party/raid members** if you only want to thank strangers
 - **Private chat note** showing who buffed you with what (only you see it)
 - **Options window** with a Test button and a Defaults button
@@ -33,16 +34,8 @@ You can also open the options from **Esc → Options → AddOns → SimpleThanks
 2. **Fully quit and restart the game.** A `/reload` is not enough the first time, because the game only reads new addon folders on startup.
 3. Type `/stb` to open the options.
 
-## Known issues
-
-- **No thanks during combat.** WoW Forever uses the modern addon rules, which hide buff details from addons while you're in combat. Buffs you receive mid-fight are skipped. Most buffs are handed out between pulls, so this rarely matters.
-- **No /say option.** The game only lets addons post in /say outdoors in response to a key press or click, so automatic /say messages aren't possible. Emotes and whispers work everywhere.
-- The `/thank` emote targets the buffer by their unit. If they've already moved out of range the emote may go out without a name; the custom emote and whisper options always include the name.
-
 ## Author
 
-mythicautopsy – The Monsoon Brigade @ Alliance PVE
+Created by MythicAutopsy @ The Monsoon Brigade (Alliance PVE Server)
 
-Source and issues: https://github.com/mythicautopsy/SimpleThanks
-
-Licensed under the MIT License.
+Interested in joining Singapore's Largest WoW Forever Community? Join our Discord here: https://discord.gg/WsKde39nX4

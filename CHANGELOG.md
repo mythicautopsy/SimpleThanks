@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 (2026-12-05)
+
+- No longer thanks players for totem buffs or area auras (Devotion Aura, Trueshot Aura, Leader of the Pack and similar)
+- New option "Ignore totem buffs and auras", on by default
+
 ## 1.0.0 (2026-11-20)
 
 First release for WoW Forever.

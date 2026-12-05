@@ -87,7 +87,7 @@ end
 ---------------------------------------------------------------------------
 local function Build()
     frame = CreateFrame("Frame", "SimpleThanksOptions", UIParent, "BasicFrameTemplateWithInset")
-    frame:SetSize(380, 430)
+    frame:SetSize(380, 458)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("DIALOG")
     frame:SetMovable(true)
@@ -109,6 +109,9 @@ local function Build()
     y = y - 28
     Checkbox(frame, "Show buffs in my chat window", 16, y, "printToChat",
         "Prints a private line to your chat (only you see it) when someone buffs you.")
+    y = y - 28
+    Checkbox(frame, "Ignore totem buffs and auras", 16, y, "ignoreAuras",
+        "Don't thank for buffs from totems or area auras like Devotion Aura, Trueshot Aura or Leader of the Pack.")
 
     y = y - 40
     Label(frame, "How to say thanks", 18, y)

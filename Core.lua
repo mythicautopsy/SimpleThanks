@@ -12,10 +12,38 @@ ns.defaults = {
     cooldown      = 60,        -- seconds before the same player can be thanked again
     minDuration   = 60,        -- ignore buffs shorter than this (0 = thank for everything)
     ignoreGroup   = false,     -- don't thank party/raid members
+    ignoreAuras   = true,      -- don't thank for totem buffs or area auras (Devotion Aura etc.)
     printToChat   = true,      -- show a line in your own chat when someone buffs you
 }
 
 local lastThanked = {}         -- [playerName] = GetTime()
+
+-- Totem buffs and area auras (English names). Most of these have no timer,
+-- which we already skip; this list catches the ones that do.
+local AURA_NAMES = {
+    ["Leader of the Pack"] = true,
+    ["Strength of Earth"] = true,
+    ["Grace of Air"] = true,
+    ["Stoneskin"] = true,
+    ["Mana Spring"] = true,
+    ["Tranquil Air"] = true,
+    ["Windwall"] = true,
+    ["Fire Resistance"] = true,
+    ["Frost Resistance"] = true,
+    ["Nature Resistance"] = true,
+    ["Healing Stream"] = true,
+    ["Tree of Life"] = true,
+}
+
+local function IsTotemOrAura(aura)
+    local duration = aura.duration or 0
+    local expires = aura.expirationTime or 0
+    if duration == 0 or expires == 0 then return true end   -- no timer = aura/totem/passive
+    local name = aura.name or ""
+    if AURA_NAMES[name] then return true end
+    if name:find(" Aura$") or name:find("Totem") then return true end
+    return false
+end
 
 local function Print(msg)
     print("|cff66ccffSimpleThanks|r: " .. msg)
@@ -59,6 +87,8 @@ local function HandleAura(aura)
         return
     end
     if not aura.isHelpful then return end
+    if IsSecret(aura.expirationTime) then return end
+    if SimpleThanksDB.ignoreAuras and IsTotemOrAura(aura) then return end
 
     local unit = aura.sourceUnit
     if not unit or not UnitExists(unit) then return end
