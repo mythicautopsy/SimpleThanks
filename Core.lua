@@ -133,7 +133,10 @@ f:SetScript("OnEvent", function(self, event, arg1, updateInfo)
     local db = SimpleThanksDB
     if not db or not db.enabled then return end
     if InCombatLockdown() then return end               -- aura data is hidden in combat
-    if not updateInfo or updateInfo.isFullUpdate then return end
+    if not updateInfo then return end
+    -- Secret values cannot be tested by addons.
+    if issecretvalue and (issecretvalue(updateInfo.isFullUpdate) or issecretvalue(updateInfo.addedAuras)) then return end
+    if updateInfo.isFullUpdate then return end
     if not updateInfo.addedAuras then return end
 
     for _, aura in ipairs(updateInfo.addedAuras) do
